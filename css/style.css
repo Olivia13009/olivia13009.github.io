@@ -1,0 +1,122 @@
+/* POLICE (hébergée avec le site) */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* COULEURS : à changer ici pour tout le site */
+:root {
+  --violet: #6610f2;
+  --violet-profond: #240658;
+  --lilas: #d8b4fe;
+  --fond: #f4f4f8;
+  --encre: #221a33;
+  --gris: #5d556e;
+  --trait: #d3cce2;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background-color: var(--fond);
+  color: var(--encre);
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.3rem; }
+p, li, dd { max-width: 68ch; }
+a { color: var(--violet); }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+.sombre :focus-visible { outline-color: #fff; }
+
+/* NAVBAR */
+.navbar { background-color: var(--violet); }
+.navbar .nav-link { color: #fff; padding-inline: 0.9rem !important; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: #fff; text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
+
+/* BOUTONS */
+.btn { border-radius: 4px; padding: 0.7rem 1.3rem; font-weight: 600; }
+.btn-violet { background: var(--violet); color: #fff; }
+.btn-violet:hover { background: var(--violet-profond); color: #fff; }
+
+/* HERO : la descente, du violet clair vers le fond */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--violet) 0%, #4a0cb5 45%, var(--violet-profond) 100%);
+}
+.hero .container { position: relative; }
+.hero h1 { font-size: clamp(3.2rem, 11vw, 8.5rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.045em; margin-bottom: 2rem; }
+.hero .accroche { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.4; max-width: 27em; margin-bottom: 2rem; text-wrap: pretty; }
+.bulles { position: absolute; right: 0; top: 0; height: 130%; width: 46%; pointer-events: none; }
+.bulles circle { fill: rgba(216, 180, 254, 0.1); stroke: var(--lilas); stroke-width: 1.5; }
+
+/* SECTIONS */
+section { padding: 88px 0; }
+.entete { padding: 150px 0 0; }
+.entete h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 1.25rem; }
+.entete p { font-size: 1.3rem; }
+
+/* TABLEAU laboratoire / logiciel */
+.passerelle { width: 100%; border-collapse: collapse; }
+.passerelle th, .passerelle td { width: 50%; padding: 1.15rem 1.5rem; vertical-align: top; text-align: left; }
+.passerelle thead th { font-size: 1.3rem; }
+.passerelle tbody tr { border-top: 1px solid var(--trait); }
+.passerelle th:first-child, .passerelle td:first-child { padding-left: 0; }
+.passerelle th:last-child, .passerelle td:last-child { background: #e9dcfd; color: var(--violet-profond); font-weight: 600; }
+
+/* CV */
+.poste { display: grid; grid-template-columns: 11rem 1fr; gap: 0 2rem; padding: 1.75rem 0; border-top: 1px solid var(--trait); }
+.poste .dates { color: var(--violet); font-weight: 600; }
+.poste .lieu { color: var(--gris); margin-bottom: 0.75rem; }
+.poste ul { padding-left: 1.1rem; margin: 0; }
+.poste li + li { margin-top: 0.35rem; }
+.competences dt { font-size: 1.15rem; }
+.competences dd { margin-bottom: 1.5rem; }
+.bande { background: #fff; }
+
+/* PORTFOLIO */
+.projet-phare { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-radius: 6px; overflow: hidden; }
+.projet-phare .visuel { background: var(--violet-profond); display: flex; align-items: center; justify-content: center; min-height: 340px; }
+.projet-phare .visuel svg { height: 260px; }
+.projet-phare .visuel img { width: 100%; height: 100%; object-fit: cover; }
+.projet-phare .texte { padding: 3rem; align-self: center; }
+.projet { border-top: 1px solid var(--trait); padding: 1.75rem 0; display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.5rem 2rem; }
+.projet h3, .projet p { margin: 0; }
+
+/* CONTACT / PIED DE PAGE */
+.contact { background: var(--violet-profond); color: #fff; padding: 80px 0 48px; }
+.contact .liens { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 3.5rem; }
+.contact small { color: var(--lilas); }
+
+/* TÉLÉPHONE */
+@media (max-width: 767px) {
+  body { font-size: 1.05rem; }
+  section { padding: 60px 0; }
+  .entete { padding-top: 120px; }
+  .bulles { width: 75%; opacity: 0.45; }
+  .poste, .projet, .projet-phare { grid-template-columns: 1fr; }
+  .projet-phare .visuel { min-height: 260px; }
+  .projet-phare .texte { padding: 1.75rem; }
+  .passerelle th, .passerelle td { padding: 0.9rem 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media print {
+  .navbar, .contact .liens { display: none; }
+  section, .entete, .contact { padding: 16px 0; }
+}
